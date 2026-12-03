@@ -6,6 +6,7 @@ products:
 entities:
   - entity: humidifier
     class: humidifier
+    translation_only_key: extended
     dps:
       - id: 1
         name: switch
@@ -32,7 +33,7 @@ entities:
           - dps_val: auto
             value: auto
           - dps_val: humidity
-            value: normal
+            value: continuous
       - id: 20
         type: integer
         name: unknown_20
