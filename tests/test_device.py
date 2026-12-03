@@ -627,6 +627,20 @@ async def test_unregister_last_entity(subject, mocker):
 
 
 @pytest.mark.asyncio
+async def test_unregister_entity_already_removed(subject, mocker):
+    # Set up preconditions: async_stop() has already cleared the children
+    subject._children = []
+    subject.async_stop = mocker.AsyncMock()
+
+    # Call the function under test, it should not raise
+    await subject.async_unregister_entity("Gone")
+
+    # Is the list still empty, and is stopping still safe to repeat?
+    assert subject._children == []
+    subject.async_stop.assert_called_once()
+
+
+@pytest.mark.asyncio
 async def test_async_receive(subject, mock_api, mocker):
     # Set up preconditions
     mock_api().status.return_value = {"dps": {"1": "INIT", "2": 2}}

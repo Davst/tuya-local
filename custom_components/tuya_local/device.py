@@ -254,7 +254,10 @@ class TuyaLocalDevice(object):
             entity.async_schedule_update_ha_state(True)
 
     async def async_unregister_entity(self, entity):
-        self._children.remove(entity)
+        # async_stop() clears the list of children, so the entity may already
+        # be gone when Home Assistant gets around to removing it.
+        if entity in self._children:
+            self._children.remove(entity)
         if not self._children:
             try:
                 await self.async_stop()
