@@ -33,6 +33,8 @@ entities:
             value: auto
           - dps_val: humidity
             value: normal
+          - dps_val: manual
+            value: manual
       - id: 20
         type: integer
         name: unknown_20
